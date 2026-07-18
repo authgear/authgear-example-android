@@ -12,6 +12,21 @@ This repo demonstrates how to add authentication to an Android app using Authgea
 ### Import project to Android Studio
 Clone this repo and import to Android Studio, Sync Gradle
 
+### Requirements
+
+- Android Studio (a recent version bundling AGP 9.2+)
+- JDK 17
+- Android SDK Platform 37 (`compileSdk 37`; the app targets `targetSdk 36` / Android 16)
+
+This sample uses Jetpack Compose (Material 3), a `MainViewModel` with `StateFlow`,
+and the Authgear SDK's Kotlin coroutine (`suspend`) API.
+
+### Authgear SDK dependency
+
+The SDK is consumed from Maven Central (no JitPack repository required):
+
+    implementation("com.authgear:android-sdk:3.0.0")
+
 ### Configuration
 
 The project needs to be configured with your Authgear client application's **Endpoint** and **Client ID** in order for the authentication flow to work.
