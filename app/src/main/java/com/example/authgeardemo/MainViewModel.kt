@@ -80,7 +80,12 @@ class MainViewModel(
     }
 
     fun openSettings() {
-        client.openSettings()
+        try {
+            client.openSettings()
+        } catch (t: Throwable) {
+            Log.e(TAG, "openSettings failed", t)
+            _uiState.update { it.copy(errorMessage = t.message ?: "Could not open settings") }
+        }
     }
 
     fun errorShown() {

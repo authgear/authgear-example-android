@@ -127,4 +127,17 @@ class MainViewModelTest {
 
         assertNull(vm.uiState.value.errorMessage)
     }
+
+    @Test
+    fun `openSettings failure surfaces error`() = runTest(dispatcher) {
+        val client = FakeAuthgearClient(sessionState = SessionState.AUTHENTICATED)
+        val vm = newViewModel(client)
+        advanceUntilIdle()
+
+        client.failWith = RuntimeException("no browser")
+        vm.openSettings()
+        advanceUntilIdle()
+
+        assertNotNull(vm.uiState.value.errorMessage)
+    }
 }

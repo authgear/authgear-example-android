@@ -39,6 +39,7 @@ class FakeAuthgearClient(
     }
 
     override fun openSettings() {
+        failWith?.let { throw it }
         settingsOpened = true
     }
 }
