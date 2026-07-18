@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The app UI is Jetpack Compose (themed by AuthgearDemoTheme in ui/theme/).
+      This XML theme is only the window/launch theme. It MUST descend from
+      Theme.AppCompat: the Authgear SDK's OAuth screens (com.oursky.authgear.
+      OAuthActivity / OAuthRedirectActivity) are AppCompatActivity, which throws
+      "You need to use a Theme.AppCompat theme" if the host app theme isn't one.
+      DayNight gives the launch window a light/dark background to match the system.
+    -->
+    <style name="Theme.AuthgearDemo" parent="Theme.AppCompat.DayNight.NoActionBar" />
+</resources>
