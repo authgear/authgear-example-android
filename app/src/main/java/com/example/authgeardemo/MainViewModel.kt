@@ -3,6 +3,8 @@ package com.example.authgeardemo
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.oursky.authgear.SessionState
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -87,5 +89,13 @@ class MainViewModel(
 
     companion object {
         private const val TAG = "AuthgearDemo"
+
+        fun factory(app: DemoApplication) = viewModelFactory {
+            initializer {
+                MainViewModel(
+                    RealAuthgearClient(app.authgear, Constants.AUTHGEAR_REDIRECT_URI)
+                )
+            }
+        }
     }
 }
